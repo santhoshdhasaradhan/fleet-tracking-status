@@ -1,0 +1,419 @@
+/* Simple Fleet Tracker CSS */
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9fafb;
+}
+
+/* Container */
+.container {
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  background-color: white;
+  padding: 20px;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-icon {
+  background-color: #3b82f6;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.header-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.header-status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+}
+
+/* Layout Grid */
+.main-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+
+/* Sidebar */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Panel */
+.panel {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* Filter Buttons */
+.filter-button {
+  width: 100%;
+  padding: 12px;
+  margin: 4px 0;
+  border: none;
+  border-radius: 6px;
+  text-align: left;
+  cursor: pointer;
+  background-color: transparent;
+  text-transform: capitalize;
+  transition: all 0.2s;
+}
+
+.filter-button:hover {
+  background-color: #f3f4f6;
+}
+
+.filter-button.active {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* Summary Cards */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.summary-card {
+  text-align: center;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.summary-card.transit {
+  background-color: #dbeafe;
+}
+
+.summary-card.delivered {
+  background-color: #d1fae5;
+}
+
+.summary-number {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.summary-number.transit {
+  color: #1d4ed8;
+}
+
+.summary-number.delivered {
+  color: #059669;
+}
+
+.summary-label {
+  font-size: 12px;
+}
+
+.summary-label.transit {
+  color: #1d4ed8;
+}
+
+.summary-label.delivered {
+  color: #059669;
+}
+
+/* Map */
+.map-panel {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.map-header {
+  background-color: #1f2937;
+  color: white;
+  padding: 16px;
+  border-radius: 8px 8px 0 0;
+}
+
+.map-header h3 {
+  margin: 0;
+}
+
+.map-container {
+  height: 400px;
+  background: linear-gradient(135deg, #dbeafe 0%, #d1fae5 100%);
+  position: relative;
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Truck Markers */
+.truck-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.truck-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.truck-icon.transit {
+  background-color: #3b82f6;
+  animation: pulse 2s infinite;
+}
+
+.truck-icon.delivered {
+  background-color: #10b981;
+}
+
+/* Truck Popup */
+.truck-popup {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: white;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  min-width: 150px;
+  font-size: 14px;
+}
+
+.popup-id {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.popup-driver {
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.popup-status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-bottom: 4px;
+  display: inline-block;
+}
+
+.popup-status.transit {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.popup-status.delivered {
+  background-color: #d1fae5;
+  color: #059669;
+}
+
+.popup-speed {
+  font-size: 12px;
+  color: #666;
+}
+
+.popup-close {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background-color: #ef4444;
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.popup-close:hover {
+  background-color: #dc2626;
+}
+
+/* Truck List */
+.truck-list-header {
+  padding: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.truck-list-header h3 {
+  margin: 0;
+}
+
+.truck-list-subtitle {
+  margin: 4px 0 0 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.truck-list-content {
+  padding: 20px;
+}
+
+.truck-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: white;
+  transition: background-color 0.2s;
+}
+
+.truck-item:hover {
+  background-color: #f9fafb;
+}
+
+.truck-item.selected {
+  background-color: #f9fafb;
+  border-color: #3b82f6;
+}
+
+.truck-avatar {
+  width: 40px;
+  height: 40px;
+  background-color: #dbeafe;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+}
+
+.truck-info {
+  flex: 1;
+}
+
+.truck-id {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.truck-driver {
+  color: #666;
+  font-size: 14px;
+}
+
+.truck-status-badge {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-right: 16px;
+}
+
+.truck-status-badge.transit {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.truck-status-badge.delivered {
+  background-color: #d1fae5;
+  color: #059669;
+}
+
+.truck-speed {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .map-container {
+    height: 300px;
+  }
+  
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .header-status {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .panel {
+    padding: 16px;
+  }
+  
+  .truck-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .truck-avatar {
+    margin-right: 0;
+  }
+}
